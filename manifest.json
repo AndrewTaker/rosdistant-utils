@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "Расширение для РосДистант",
+    "version": "1.0",
+    "description": "Показывает количество баллов по предмету на главной странице, даёт возможность визуально выделять законченные предметы или предметы, которые находятся на проверке",
+    "icons": {
+        "64": "icon-64.png"
+    },
+    "developer": {
+        "name": "Andrew Taker",
+        "url": "https://github.com/AndrewTaker"
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://edu.rosdistant.ru/*"
+    ],
+    "background": {
+        "scripts": ["background.js"]
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "@rsd-1.andrewtaker",
+            "data_collection_permissions": {
+                "required": ["websiteContent"]
+            }
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://edu.rosdistant.ru/my/"],
+            "js": ["contentScript.js"]
+        }
+    ],
+    "action": {
+        "default_title": "Rosdistant utils"
+    }
+}
